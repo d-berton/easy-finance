@@ -1,6 +1,6 @@
 # Easy Finance
 
-**[Apri Easy Finance · Launch the app](https://dberton-jpg.github.io/easy-finance/)** · [Italiano](#italiano) · [English](#english)
+**[Apri Easy Finance · Launch the app](https://d-berton.github.io/easy-finance/)** · [Italiano](#italiano) · [English](#english)
 
 ## Italiano
 
@@ -8,7 +8,7 @@ Easy Finance ti aiuta a seguire entrate, spese e risparmi dal telefono o dal com
 
 ### Provala in un minuto
 
-1. [Apri l’app](https://dberton-jpg.github.io/easy-finance/) e scegli **Prova con dati di esempio**. Se hai già un archivio, trovi la demo in **Impostazioni**.
+1. [Apri l’app](https://d-berton.github.io/easy-finance/) e scegli **Prova con dati di esempio**. Se hai già un archivio, trovi la demo in **Impostazioni**.
 2. In **Movimenti** filtra le spese per categoria o pagamento. In **Analisi** seleziona dicembre 2026 per vedere i grafici con i dati di esempio.
 3. Tocca **Esci dalla demo** per tornare al tuo archivio. I movimenti di prova sono temporanei. Puoi anche importare [demo.json](./demo.json) per aprire la stessa demo.
 
@@ -21,7 +21,7 @@ Easy Finance ti aiuta a seguire entrate, spese e risparmi dal telefono o dal com
 
 ### Installazione su iPhone
 
-Apri [Easy Finance](https://dberton-jpg.github.io/easy-finance/) in Safari. Tocca **Condividi → Aggiungi alla schermata Home**. Se disponibile, attiva **Apri come app web** e conferma. Avvia l’app dall’icona mentre sei online. In **Impostazioni**, verifica che compaia **Accesso offline pronto** prima di provarla in modalità aereo.
+Apri [Easy Finance](https://d-berton.github.io/easy-finance/) in Safari. Tocca **Condividi → Aggiungi alla schermata Home**. Se disponibile, attiva **Apri come app web** e conferma. Avvia l’app dall’icona mentre sei online. In **Impostazioni**, verifica che compaia **Accesso offline pronto** prima di provarla in modalità aereo.
 
 ### Dati e backup
 
@@ -45,7 +45,7 @@ Easy Finance helps you track income, expenses and savings on your phone or compu
 
 ### Try it in a minute
 
-1. [Open the app](https://dberton-jpg.github.io/easy-finance/), select **EN** and choose **Try sample data**. If you already have an archive, open the demo from **Settings**.
+1. [Open the app](https://d-berton.github.io/easy-finance/), select **EN** and choose **Try sample data**. If you already have an archive, open the demo from **Settings**.
 2. Filter **Transactions** by category or payment method. In **Analytics**, select December 2026 to explore the sample charts.
 3. Select **Leave demo** to return to your archive. Demo transactions are temporary. Importing [demo.json](./demo.json) opens the same demo.
 
@@ -58,7 +58,7 @@ Easy Finance helps you track income, expenses and savings on your phone or compu
 
 ### Install on iPhone
 
-Open [Easy Finance](https://dberton-jpg.github.io/easy-finance/) in Safari. Tap **Share → Add to Home Screen**. Enable **Open as Web App** if available and confirm. Launch the app from its icon while online. Look for **Ready for offline use** in **Settings** before testing in airplane mode.
+Open [Easy Finance](https://d-berton.github.io/easy-finance/) in Safari. Tap **Share → Add to Home Screen**. Enable **Open as Web App** if available and confirm. Launch the app from its icon while online. Look for **Ready for offline use** in **Settings** before testing in airplane mode.
 
 ### Data and backups
 
@@ -78,4 +78,4 @@ Open <http://127.0.0.1:4173/>. Press `Ctrl+C` to stop the server. Local and host
 
 ---
 
-[Segnala un problema · Report an issue](https://github.com/dberton-jpg/easy-finance/issues) · [Plus Jakarta Sans — SIL Open Font License](./font-license.txt)
+[Segnala un problema · Report an issue](https://github.com/d-berton/easy-finance/issues) · [Plus Jakarta Sans — SIL Open Font License](./font-license.txt)
