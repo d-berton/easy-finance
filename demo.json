@@ -1,0 +1,37 @@
+{
+  "version":1,"demo":true,"settings":{"year":2026,"budget":18000},
+  "categories":[
+    {"id":"food","name":"Alimentari","kind":"Essenziale"},
+    {"id":"rent","name":"Casa","kind":"Essenziale"},
+    {"id":"travel","name":"Trasporti","kind":"Essenziale"},
+    {"id":"fun","name":"Tempo libero","kind":"Stile di vita"},
+    {"id":"school","name":"Formazione","kind":"Crescita"},
+    {"id":"sub","name":"Abbonamenti","kind":"Stile di vita"}
+  ],
+  "sources":[{"id":"salary","name":"Stipendio"},{"id":"extra","name":"Collaborazioni"}],
+  "income":[
+    {"id":"i1","name":"Stipendio ottobre","ref":"salary","date":"2026-10-12","amount":190000},
+    {"id":"i2","name":"Stipendio novembre","ref":"salary","date":"2026-11-10","amount":192000},
+    {"id":"i3","name":"Stipendio dicembre","ref":"salary","date":"2026-12-10","amount":192000},
+    {"id":"i4","name":"Progetto grafico","ref":"extra","date":"2026-12-15","amount":24000}
+  ],
+  "expenses":[
+    {"id":"e1","name":"Affitto ottobre","ref":"rent","date":"2026-10-12","amount":65000,"method":"Bonifico","recurring":true},
+    {"id":"e2","name":"Corso di fotografia","ref":"school","date":"2026-10-22","amount":18900,"method":"Carta"},
+    {"id":"e3","name":"Spesa settimanale","ref":"food","date":"2026-11-02","amount":6200,"method":"Carta"},
+    {"id":"e4","name":"Affitto novembre","ref":"rent","date":"2026-11-10","amount":65000,"method":"Bonifico","recurring":true},
+    {"id":"e5","name":"Treno regionale","ref":"travel","date":"2026-11-18","amount":2850,"method":"Carta"},
+    {"id":"e6","name":"Teatro","ref":"fun","date":"2026-11-28","amount":5200,"method":"Carta"},
+    {"id":"e7","name":"Affitto dicembre","ref":"rent","date":"2026-12-10","amount":65000,"method":"Bonifico","recurring":true},
+    {"id":"e8","name":"Pass mensile bus","ref":"travel","date":"2026-12-10","amount":3500,"method":"Carta","recurring":true},
+    {"id":"e9","name":"Mercato rionale","ref":"food","date":"2026-12-11","amount":2340,"method":"Contanti"},
+    {"id":"e10","name":"Cinema","ref":"fun","date":"2026-12-12","amount":1800,"method":"Apple Pay"},
+    {"id":"e11","name":"Musica in streaming","ref":"sub","date":"2026-12-13","amount":899,"method":"PayPal","recurring":true},
+    {"id":"e12","name":"Manuale di cucina","ref":"school","date":"2026-12-14","amount":2490,"method":"Carta"},
+    {"id":"e13","name":"Supermercato","ref":"food","date":"2026-12-15","amount":5830,"method":"Carta"},
+    {"id":"e14","name":"Bicicletta condivisa","ref":"travel","date":"2026-12-16","amount":450,"method":"Apple Pay"},
+    {"id":"e15","name":"Mostra di design","ref":"fun","date":"2026-12-17","amount":1500,"method":"Carta"}
+  ],
+  "subs":[{"id":"s1","name":"Musica in streaming","amount":899,"frequency":"Mensile","status":"Attivo","date":"2027-01-13"}],
+  "funds":[{"id":"f1","name":"Fondo dimostrativo","amount":100000,"value":103200,"date":"2026-12-16"}]
+}

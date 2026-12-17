@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4fb">
+<link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Easy Finance</title>
+<meta name="apple-mobile-web-app-title" content="Easy Finance">
+<link rel="manifest" href="easy-finance.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<header>
+  <strong><img src="icon.png" width="34" height="34" alt="">Easy Finance</strong>
+  <nav></nav>
+  <div id="quick"></div>
+  <button data-go="settings" id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.6 2.5 2 .9 2.3-1.2 2.8 3-1.3 2.2.8 2.1L23 12v2l-2.3.7-.9 2 1 2.1-2.9 2.5-2.1-1.3-2 .6L13 23h-3l-.7-2.5-2-.9-2.2 1-2.6-2.8 1.3-2.1-.7-2L1 13v-3l2.4-.7.9-2-1-2.1 2.9-2.1 2 1.5 1.2-.4Z"/></svg></button>
+</header>
+<div id="demo-bar" hidden>Demo · dati di esempio <button data-go="leave">Esci dalla demo</button></div>
+<main></main><dialog></dialog>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<script type="module" src="app.js"></script>
+</html>
