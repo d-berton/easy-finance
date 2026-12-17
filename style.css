@@ -115,7 +115,29 @@ details>button{width:100%;text-align:left;border-radius:0;border-bottom:1px soli
 .curve{width:100%;height:auto;color:var(--accent)}.curve polygon{fill:var(--tint);stroke:none}
 nav{background:color-mix(in srgb,var(--solid) 86%,transparent)}
 [hidden]{display:none!important}
-body:has(.pick-list[open]){overflow:hidden}
+html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+dialog[open]{
+  overflow-x:hidden;
+  overflow-y:auto;
+  touch-action:pan-y pinch-zoom;
+  overscroll-behavior-x:none;
+}
+dialog:not(.pick-list)[open]{
+  position:fixed;
+  inset-inline:0;
+  margin-inline:auto;
+  max-width:calc(100% - 24px);
+  overflow-wrap:anywhere;
+  scroll-padding-block:16px;
+}
+dialog form,dialog label,dialog .picker{min-width:0;max-width:100%}
+dialog textarea{overflow-x:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:560px){
+  dialog:not(.pick-list){padding-inline:16px}
+  dialog input,dialog textarea,dialog select,dialog .picker{font-size:16px}
+  dialog input[type=date]{min-width:0;appearance:none;-webkit-appearance:none}
+  dialog input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+}
 .picker{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px 16px;margin-top:6px;border-radius:28px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:500;text-align:left;overflow-wrap:anywhere}
 .picker:after{content:'';width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px;flex:none}
 .picker[aria-expanded=true]{box-shadow:0 0 0 2px var(--accent)}.picker[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-3px}
