@@ -8,7 +8,7 @@ const key='cashly.1';
 let demo=false,sort='Recenti',filtersOpen=false;
 const titles={home:'Oggi',log:'Movimenti',stats:'Analisi',more:'Altro',settings:'Impostazioni',expenses:'Spese',income:'Entrate',subs:'Abbonamenti',funds:'Investimenti',categories:'Categorie',sources:'Fonti di entrata'};
 const singular={expenses:'Spesa',income:'Entrata',subs:'Abbonamento',funds:'Investimento',categories:'Categoria',sources:'Fonte'};
-const methods=['Carta','Contanti','Bonifico','Apple Pay','PayPal','Revolut'];
+const methods=['Carta','Contanti','Bonifico','Apple Pay','Google Pay','PayPal','Revolut'];
 const fields={
   expenses:['amount','name','ref','date','method','recurring','notes'],income:['amount','name','ref','date','notes'],
   categories:['name','kind'],sources:['name'],subs:['name','amount','frequency','status','date','notes'],
@@ -86,8 +86,19 @@ function save(next){
     if(old&&old!==JSON.stringify(db)) throw Error(t('Archivio aggiornato altrove. Ricarica Easy Finance.'));
     localStorage.setItem(key,JSON.stringify(validate(next)));
     db=next;
+    keep();
     return true;
   }catch(e){alert((english?'Save failed. ':'Salvataggio non riuscito. ')+e.message);return false}
+}
+// Ask once per session, while saving, so the browser can exempt the archive from automatic eviction.
+let asked=false;
+function keep(){
+  if(asked||!navigator.storage?.persist)return;
+  asked=true;
+  navigator.storage.persisted().then(done=>done||navigator.storage.persist()).then(storageStatus,()=>{});
+}
+function storageStatus(){
+  navigator.storage?.persisted?.().then(done=>{if($('#storage'))$('#storage').textContent=t(done?'Archiviazione persistente attiva':'Archiviazione persistente non attiva')});
 }
 function selector(){
   return `<div class="switch">${button('prev','‹')}${button('pick',fullYear?month.slice(0,4):label(month))}${button('next','›')}</div>`;
@@ -338,7 +349,7 @@ const demoOptions=()=>`<div class="demo-options">${button('demo','Prova con dati
 function enterDemo(data){
   db=validate(data);demo=true;
   month=cycle(all().find(valid)?.date||today());
-  page='log';fullYear=false;resetFilters();render();scrollTo(0,0);
+  page='log';fullYear=false;resetFilters();remember('log');render();scrollTo(0,0);
 }
 function render(){
   quickSettings();
@@ -354,7 +365,7 @@ function render(){
   }
   $('nav').hidden=false;
   const views={home,stats,log,more:()=>card('',tables.map(k=>button(k,line(titles[k],`${db[k].length} ›`))).join('')+button('settings','Impostazioni e backup →')),
-    settings:()=>appearance()+card('Budget e calendario',button('edit:settings',line('Anno attivo',db.settings.year)+line('Budget settimanale',money(db.settings.budget)))+'<p>Il mese inizia il 10. Se cade di sabato, parte il venerdì prima. Se cade di domenica, parte il lunedì dopo.</p>')+card('Archivio locale','<p>Salva una copia prima di cambiare dispositivo. Importare un archivio sostituisce i dati locali.</p>'+button('backup','Esporta backup JSON')+restoreButton()+`<p id="offline"></p>`)};
+    settings:()=>appearance()+card('Budget e calendario',button('edit:settings',line('Anno attivo',db.settings.year)+line('Budget settimanale',money(db.settings.budget)))+'<p>Il mese inizia il 10. Se cade di sabato, parte il venerdì prima. Se cade di domenica, parte il lunedì dopo.</p>')+card('Archivio locale','<p>Salva una copia prima di cambiare dispositivo. Importare un archivio sostituisce i dati locali.</p>'+button('backup','Esporta backup JSON')+restoreButton()+`<p id="offline"></p><p id="storage"></p>`)};
   main.innerHTML=(page==='home'?'':`<h1>${titles[page]}</h1>`)+(views[page]?.()??collection(page));
   if(page==='settings'){
     if(!demo)main.lastElementChild.insertAdjacentHTML('beforeend',demoOptions());
@@ -376,6 +387,7 @@ function render(){
     };
   }
   if($('#offline'))$('#offline').textContent=t(offline?'Accesso offline pronto':'Accesso offline non confermato');
+  if($('#storage'))storageStatus();
 }
 function show(title,body){
   modal.innerHTML=`<div class="line"><h2>${title}</h2>${button('close','Chiudi')}</div>${body}`;
@@ -437,7 +449,7 @@ function edit(k,id){
     if(!settings&&!item.name)return alert(t('Inserisci un nome'));
     if(!save({...db,[k]:settings?item:id?db[k].map(x=>x.id===id?item:x):[item,...db[k]]}))return;
     if(settings)month=item.year+month.slice(4);
-    if(movement){month=cycle(item.date);fullYear=false;if(!id){page='home';resetFilters()}}
+    if(movement){month=cycle(item.date);fullYear=false;if(!id){page='home';resetFilters();remember('home')}}
     modal.close();render();
   };
   if(id)$('[data-go="delete"]').onclick=()=>{
@@ -446,6 +458,15 @@ function edit(k,id){
   };
 }
 function resetFilters(){filter=query=category=payment='';scope='month';sort='Recenti'}
+// History entries let the Android back gesture return to the previous screen. Main tabs replace each other above Today,
+// and opening a screen already in the trail goes back to it, so the stack stays short and Today is always the root.
+const nested=['expenses','income','subs','funds','categories','sources','settings'];
+function remember(key){
+  const now=history.state??{key:'home',trail:[]},trail=now.trail??[],index=trail.indexOf(key),entry={key,page,filter,scope,trail};
+  if(index>=0)history.go(index-trail.length);
+  else if(key===now.key||trail.length&&!nested.includes(key)&&!nested.includes(now.key))history.replaceState(entry,'');
+  else history.pushState({...entry,trail:[...trail,now.key]},'');
+}
 function navigate(target){
   const [action,k,id]=target.split(':');
   if(action==='delete')return;
@@ -485,6 +506,7 @@ function navigate(target){
     if(action==='pending')scope='pending';
     if(page==='home')month=cycle(today());
     if(page==='expenses'||page==='income'){filter=titles[page];scope='all';page='log'}
+    remember(action);
   }
   render();scrollTo(0,0);
 }
@@ -506,4 +528,15 @@ let lastDay=today();
 document.onvisibilitychange=()=>{
   if(!document.hidden&&lastDay!==today()&&!modal.open){if(month===cycle(lastDay))month=cycle(today());lastDay=today();render()}
 };
+history.scrollRestoration='manual';
+if(history.state?.trail?.length)({page,filter='',scope='month'}=history.state);
+else history.replaceState({key:'home',page:'home',filter:'',scope:'month',trail:[]},'');
+addEventListener('popstate',({state})=>{
+  for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  const {page:p='home',filter:f='',scope:s='month'}=state??{};
+  if(p===page&&f===filter&&s===scope)return;
+  resetFilters();page=p;filter=f;scope=s;fullYear=false;
+  if(page==='home')month=cycle(today());
+  render();scrollTo(0,0);
+});
 render();

@@ -23,6 +23,10 @@ Easy Finance ti aiuta a seguire entrate, spese e risparmi dal telefono o dal com
 
 Apri [Easy Finance](https://d-berton.github.io/easy-finance/) in Safari. Tocca **Condividi → Aggiungi alla schermata Home**. Se disponibile, attiva **Apri come app web** e conferma. Avvia l’app dall’icona mentre sei online. In **Impostazioni**, verifica che compaia **Accesso offline pronto** prima di provarla in modalità aereo.
 
+### Installazione su Android
+
+Apri [Easy Finance](https://d-berton.github.io/easy-finance/) in Chrome. Dal menu **⋮** scegli **Aggiungi a schermata Home** (o **Installa app**) e conferma l’installazione, non la semplice scorciatoia. Avvia l’app dall’icona mentre sei online. In **Impostazioni**, verifica che compaia **Accesso offline pronto** prima di provarla in modalità aereo. Dopo il primo salvataggio dovrebbe comparire anche **Archiviazione persistente attiva**. Il gesto **Indietro** torna alla schermata precedente e da **Oggi** chiude l’app. L’app installata condivide i dati del sito con Chrome: esporta un backup prima di cancellarli.
+
 ### Dati e backup
 
 I movimenti rimangono nel browser sul dispositivo. Non c’è sincronizzazione automatica fra telefono e computer. Prima di cambiare dispositivo, cancellare i dati del sito o rimuovere l’app, usa **Impostazioni → Esporta backup JSON**. Sul nuovo dispositivo apri l’app dall’icona e scegli **Importa archivio Easy Finance**. Il ripristino di un backup personale sostituisce i dati locali dopo conferma.
@@ -59,6 +63,10 @@ Easy Finance helps you track income, expenses and savings on your phone or compu
 ### Install on iPhone
 
 Open [Easy Finance](https://d-berton.github.io/easy-finance/) in Safari. Tap **Share → Add to Home Screen**. Enable **Open as Web App** if available and confirm. Launch the app from its icon while online. Look for **Ready for offline use** in **Settings** before testing in airplane mode.
+
+### Install on Android
+
+Open [Easy Finance](https://d-berton.github.io/easy-finance/) in Chrome. From the **⋮** menu, choose **Add to Home screen** (or **Install app**) and confirm the installation rather than a plain shortcut. Launch the app from its icon while online. Look for **Ready for offline use** in **Settings** before testing in airplane mode. After your first save, **Persistent storage enabled** should also appear. The **Back** gesture returns to the previous screen and closes the app from **Today**. The installed app shares site data with Chrome, so export a backup before clearing it.
 
 ### Data and backups
 
