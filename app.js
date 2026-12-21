@@ -73,6 +73,8 @@ const metric=(a,b)=>`<div><small>${a}</small><strong>${b}</strong></div>`;
 const grid=(...items)=>`<div class="grid">${items.join('')}</div>`;
 const bar=(a,b,color='var(--accent)')=>`<div class="track"><i style="width:${Math.min(100,Math.max(0,100*a/(b||1)))}%;background:${color}"></i></div>`;
 const noData='<p>Nessun dato per questo periodo.</p>';
+const byName=(a,b)=>String(a.name).localeCompare(String(b.name),english?'en':'it',{sensitivity:'base',numeric:true});
+const sorted=list=>[...list].sort(byName);
 const options=(items,v)=>items.map(x=>{
   const [id,name]=typeof x==='string'?[x,x]:[x.id,x.name];
   const custom=typeof x==='object'&&x.id&&('kind' in x||db.sources.includes(x)||db.categories.includes(x));
@@ -162,7 +164,7 @@ function log(){
   const filters=grid(
     `<select id="scope">${options(['month','year','all','pending'].map((id,i)=>({id,name:['Mese selezionato',month.slice(0,4),'Tutto','Da completare'][i]})),scope)}</select>`,
     `<select id="filter">${options([{id:'',name:'Tutti i tipi'},...['Spese','Entrate','Ricorrenti','Piccole','Medie','Grandi']],filter)}</select>`,
-    `<select id="category">${options([{id:'',name:'Categoria / fonte'},...db.categories,...db.sources],category)}</select>`,
+    `<select id="category">${options([{id:'',name:'Categoria / fonte'},...sorted(db.categories),...sorted(db.sources)],category)}</select>`,
     `<select id="payment">${options([{id:'',name:'Pagamento'},...paymentMethods()],payment)}</select>`);
   return `<div class="log-actions">${button('edit:expenses','＋ Spesa')}${button('edit:income','＋ Entrata')}${button('backup','↓ Esporta backup')}</div>
     <input type="search" id="query" aria-label="Cerca nei movimenti" placeholder="Cerca nei movimenti…" value="${esc(query)}">
@@ -342,7 +344,7 @@ function collection(k){
     const payments=period('expenses',String(db.settings.year)).filter(r=>/abbonamenti|subscriptions/i.test(find(r.ref))).sort((a,b)=>b.date.localeCompare(a.date));
     extra=card('Spese di abbonamento · '+db.settings.year,line('Registrate',money(sum(payments)))+list(payments));
   }
-  return top+card('',button('edit:'+k,'＋ '+singular[k])+rows.map(r=>row(k,r)).join(''))+extra;
+  return top+card('',button('edit:'+k,'＋ '+singular[k])+(['categories','sources'].includes(k)?sorted(rows):rows).map(r=>row(k,r)).join(''))+extra;
 }
 const restoreButton=()=>button('restore','Importa archivio Easy Finance');
 const demoOptions=()=>`<div class="demo-options">${button('demo','Prova con dati di esempio')}<a href="demo.json" download="Easy-Finance-demo.json">Scarica JSON di test</a></div>`;
@@ -400,7 +402,7 @@ function field(k,f,r){
   const text=({income:{ref:'Fonte'},expenses:{notes:'Descrizione'},subs:{date:'Prossimo rinnovo'},funds:{name:'Fondo',date:'Ultimo aggiornamento',amount:'Importo investito (€)'}}[k]?.[f])||names[f];
   let input;
   if(ref||choices[f]){
-    const items=ref?db[refs(k)]:f==='method'?paymentMethods():choices[f];
+    const items=ref?sorted(db[refs(k)]):f==='method'?paymentMethods():choices[f];
     input=`<select ${tag} ${f!=='method'?'required':''}><option value="">${t('Seleziona…')}</option>${options(items,v)}</select>`;
   }else if(cash.includes(f))input=`<input ${tag} inputmode="decimal" pattern="[0-9]+([,.][0-9]{1,2})?" placeholder="${english?'0.00':'0,00'}" value="${v===''?'':(v/100).toFixed(2).replace('.',english?'.':',')}" ${f==='value'?'':'required'}>`;
   else if(f==='recurring')input=`<input ${tag} type="checkbox" ${v?'checked':''}>`;
