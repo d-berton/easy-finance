@@ -143,8 +143,12 @@ export function arrange(main,view,show,render){
   const modes=['Normale','Grande','Compatta'];
   const tools=document.createElement('div');
   tools.className='layout-tools';
-  if(container===main)main.querySelector('.tools').after(tools);
-  else container.before(tools);
+  // At rest the controls close the page; while editing they move to the top, where they stick.
+  function place(){
+    if(!editing)container.append(tools);
+    else if(container===main)main.querySelector('.tools').after(tools);
+    else container.before(tools);
+  }
   let editing=false;
   function action(parent,text,fn,label=text){
     const b=document.createElement('button');
@@ -176,7 +180,7 @@ export function arrange(main,view,show,render){
   function draw(){
     tools.replaceChildren();tools.classList.toggle('editing',editing);
     if(!editing){
-      action(tools,'Personalizza grafici',()=>{editing=true;draw()}).className='customize';
+      action(tools,'Personalizza grafici',()=>{editing=true;draw();tools.scrollIntoView()}).className='customize';
     }else{
       action(tools,'Annulla',render);
       action(tools,'Ripristina',()=>{
@@ -206,6 +210,7 @@ export function arrange(main,view,show,render){
       container.append(panel);
       if(!panel.dataset.localized){translate(panel);panel.dataset.localized='true'}
     }
+    place();
   }
   draw();
 }

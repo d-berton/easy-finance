@@ -3,12 +3,12 @@
 /* Liquid Glass: soft colour fields behind translucent panels with a specular rim.
    Backdrop blur is kept for floating layers only, so long lists stay smooth on iPhone. */
 :root[data-design=glass]{
-  --bg:#eef0f8;--muted:#55516c;--surface:#ffffff8c;--edge:#ffffffd9;--line:#2a1f5a17;
+  --bg:#eef0f8;--muted:#55516c;--surface:#ffffff8c;--panel:#ffffffc2;--edge:#ffffffd9;--line:#2a1f5a17;
   --shadow:0 1px 2px #2a1f5a0f,0 12px 32px -12px #2a1f5a2e,inset 0 1px 0 #ffffffe6,inset 0 -1px 0 #ffffff59;
   --sheen:linear-gradient(150deg,#ffffff80,#ffffff14 42%,#ffffff00 70%,#ffffff33);
 }
 :root[data-design=glass][data-mode=dark]{
-  --bg:#0a0914;--muted:#c3bfd6;--solid:#191730;--surface:#ffffff0f;--edge:#ffffff24;--line:#ffffff1a;
+  --bg:#0a0914;--muted:#c3bfd6;--solid:#191730;--surface:#ffffff0f;--panel:#1b1933c2;--edge:#ffffff24;--line:#ffffff1a;
   --shadow:0 16px 40px -16px #000a,inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #ffffff0a;
   --sheen:linear-gradient(150deg,#ffffff17,#ffffff05 42%,#ffffff00 70%,#ffffff0d);
 }
@@ -23,14 +23,18 @@
   radial-gradient(75% 45% at 0 72%,hsl(calc(var(--h) + 62) 75% 40% / .3),transparent 70%),
   radial-gradient(70% 45% at 92% 100%,hsl(var(--h) 80% 44% / .42),transparent 70%)}
 /* Id selectors stay out of the first list: inside :is() they would outrank the hero below. */
-[data-design=glass] :is(section,.filters,.switch,.log-actions button,.sorting button),
+[data-design=glass] :is(section,.filters,.switch,.search-row button,.applied button,.recent button),
 [data-design=glass] :is(#results .transaction,#quick [role=group],#quick>button,#settings,#query,#chips button){
   background-color:var(--surface);background-image:var(--sheen);border-color:var(--edge);box-shadow:var(--shadow);
 }
 [data-design=glass] .filters :is(.line button,.switch button){box-shadow:none;border-color:transparent}
 [data-design=glass] :is(section,dialog:not(.pick-list)){border-radius:26px}
 [data-design=glass] :is(.filters,#results .transaction){border-radius:20px}
-[data-design=glass] :is(#query,.log-actions button,#chips button,.sorting button){border-radius:24px}
+[data-design=glass] :is(#query,.search-row button,#chips button,.applied button){border-radius:24px}
+/* Content panels are more opaque than the floating controls, so text stays readable over the colour fields. */
+[data-design=glass] :is(section:not(.hero),.filters){background-color:var(--panel)}
+[data-design=glass] #results .transaction{background-color:var(--panel)}
+[data-design=glass] :is(.recent button[aria-pressed=true],.applied button){background-color:var(--tint);border-color:var(--accent)}
 [data-design=glass] #results .transaction{box-shadow:inset 0 1px 0 var(--edge)}
 [data-design=glass] #results .transaction:hover{border-color:var(--accent)}
 [data-design=glass] #chips button[aria-pressed=true]{background-color:var(--tint);border-color:var(--accent)}
@@ -39,34 +43,46 @@
   border-color:#ffffff59;box-shadow:0 20px 40px -18px hsl(var(--h) 80% 35% / .7),inset 0 1px 0 #ffffff80,inset 0 0 24px #ffffff1f;
 }
 [data-design=glass] .hero h1{text-shadow:0 2px 12px #0003}
-[data-design=glass] dialog{background:var(--solid);background:color-mix(in srgb,var(--solid) 80%,transparent);border-color:var(--edge);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
-[data-design=glass] .pick-list{background:var(--solid);background:color-mix(in srgb,var(--solid) 90%,transparent)}
+[data-design=glass] .hero>small span{background:#25113d59}
+[data-design=glass] dialog{background:var(--solid);border-color:var(--edge);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+@supports (background:color-mix(in srgb,red 50%,transparent)){[data-design=glass] dialog{background:color-mix(in srgb,var(--solid) 80%,transparent)}}
+[data-design=glass] .pick-list{background:var(--solid)}
+@supports (background:color-mix(in srgb,red 50%,transparent)){[data-design=glass] .pick-list{background:color-mix(in srgb,var(--solid) 90%,transparent)}}
 [data-design=glass] :is(input,textarea,select,.picker):not(#query){background-color:var(--surface)}
 [data-design=glass] .track{height:10px;box-shadow:inset 0 1px 2px #00000026}
 [data-design=glass] .track i{box-shadow:inset 0 1px 1px #ffffff80}
 @media(max-width:849px){
   [data-design=glass] header nav{
-    background:var(--solid);background:color-mix(in srgb,var(--solid) 62%,transparent);border-color:var(--edge);
+    background:var(--solid);border-color:var(--edge);
     box-shadow:0 12px 36px -8px #0f08304d,inset 0 1px 0 var(--edge);
     -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
   }
+  @supports (background:color-mix(in srgb,red 50%,transparent)){[data-design=glass] header nav{background:color-mix(in srgb,var(--solid) 62%,transparent)}}
   [data-design=glass] header nav button.selected{background:var(--tint);color:var(--link);box-shadow:inset 0 1px 0 var(--edge)}
 }
+
+/* Aqua and amber: darker link and hero, so text on them stays at 4.5:1. */
+:root[data-design=glass][data-mode=light][data-bright]{--link:hsl(var(--h) 90% 21%)}
+[data-design=glass][data-bright] section.hero{background:radial-gradient(120% 90% at 100% 0,hsl(var(--wash) 85% 26% / .85),transparent 65%),linear-gradient(145deg,hsl(var(--h) 80% 24% / .96),hsl(var(--h) 80% 16% / .96))}
+.swatches :is([aria-label="Acqua"],[aria-label="Aqua"],[aria-label="Ambra"],[aria-label="Amber"]){color:#111}
+#chips [aria-pressed=true] b{color:var(--ink)}
 
 /* Minimal: flat neutral surfaces, hairlines, accent only where it carries meaning. */
 :root[data-design=minimal]{
   --bg:#fafafa;--ink:#18181b;--muted:#63636b;--surface:#fff;--solid:#fff;--edge:#e4e4e7;--line:#e4e4e7;
   --shadow:none;--tint:hsl(var(--h) 70% 50% / .09);--control-gradient:var(--ink);
+  /* The accent marks the main action and the data; other controls stay neutral. */
+  --link:var(--ink);--cta:hsl(var(--h) 72% 28%);--on-cta:#fff;
 }
 :root[data-design=minimal][data-mode=dark]{
   --bg:#0e0e10;--ink:#f4f4f5;--muted:#a1a1aa;--surface:#161618;--solid:#161618;--edge:#2a2a2e;--line:#2a2a2e;
-  --tint:hsl(var(--h) 80% 70% / .14);
+  --tint:hsl(var(--h) 80% 70% / .14);--cta:hsl(var(--h) 85% 76%);--on-cta:#0e0e10;
 }
 [data-design=minimal] body:before{content:none}
 [data-design=minimal] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 [data-design=minimal] :is(button,section,dialog,.hero,.switch,.filters,#query,img){box-shadow:none}
 [data-design=minimal] :is(section,dialog,.filters){border-radius:10px}
-[data-design=minimal] :is(input,textarea,select,.picker,#query,#results .transaction,.log-actions button,#chips button,.sorting button,.switch,#quick [role=group],#quick>button,#settings,#demo-bar,.layout-tools button,.panel-tools button,.primary,.welcome button){border-radius:8px}
+[data-design=minimal] :is(input,textarea,select,.picker,#query,#results .transaction,.search-row button,#chips button,.applied button,.recent button,#toast,#toast button,.switch,#quick [role=group],#quick>button,#settings,#demo-bar,.layout-tools button,.panel-tools button,.primary,.welcome button){border-radius:8px}
 [data-design=minimal] #quick [role=group] button{border-radius:6px}
 [data-design=minimal] dialog{background:var(--solid)}
 [data-design=minimal] h1,[data-design=minimal] h2,[data-design=minimal] strong,[data-design=minimal] b{font-weight:650}
@@ -77,9 +93,11 @@
 [data-design=minimal] .hero>small span{background:transparent;border-color:var(--edge);border-radius:6px}
 [data-design=minimal] :is(.hero .grid,.hero .grid>div+div){border-color:var(--line)}
 [data-design=minimal] .hero .panel-tools button{color:var(--link);background:var(--tint)}
-[data-design=minimal] .welcome button,[data-design=minimal] .primary{background:var(--ink);color:var(--bg)}
-[data-design=minimal] .welcome .demo-options button,[data-design=minimal] .welcome button:last-child{background:transparent;color:var(--ink);border:1px solid var(--edge)}
-[data-design=minimal] :is(.add,.modes button[aria-pressed=true],#quick button[aria-pressed=true]){background:var(--ink);color:var(--bg)}
+[data-design=minimal] .welcome button,[data-design=minimal] .primary{background:var(--cta);color:var(--on-cta)}
+[data-design=minimal] .welcome button~button,[data-design=minimal] .welcome .demo-options button{background:transparent;color:var(--ink);border:1px solid var(--edge)}
+[data-design=minimal] :is(.modes button[aria-pressed=true],#quick button[aria-pressed=true]){background:var(--ink);color:var(--bg)}
+[data-design=minimal] .add{background:var(--cta);color:var(--on-cta)}
+[data-design=minimal] :is(#chips button,.applied button,.recent button)[aria-pressed=true],[data-design=minimal] .applied button{border-color:var(--ink)}
 [data-design=minimal] .modes{border-radius:10px}
 [data-design=minimal] .modes button{border-radius:7px}
 [data-design=minimal] :is(.track,.track i){height:4px;border-radius:2px}
@@ -89,10 +107,10 @@
 @media(max-width:849px){
   [data-design=minimal] header nav{left:0;bottom:0;width:100%;transform:none;border-radius:0;border-width:1px 0 0;box-shadow:none;background:var(--solid);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
   [data-design=minimal] header nav button.selected{background:transparent;color:var(--ink);font-weight:700}
-  [data-design=minimal] header nav .add{background:var(--ink);color:var(--bg);border-radius:12px;width:46px;height:46px}
+  [data-design=minimal] header nav .add{background:var(--cta);color:var(--on-cta);border-radius:12px;width:46px;height:46px}
 }
 
 @media(prefers-reduced-transparency:reduce){
-  :root[data-design=glass],:root[data-design=glass][data-mode=dark]{--surface:var(--solid);--sheen:none}
+  :root[data-design=glass],:root[data-design=glass][data-mode=dark]{--surface:var(--solid);--panel:var(--solid);--sheen:none}
   [data-design=glass] dialog,[data-design=glass] header nav{background:var(--solid)}
 }

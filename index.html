@@ -15,13 +15,14 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="designs.css">
 <header>
-  <strong><img src="icon.png" width="34" height="34" alt="">Easy Finance</strong>
+  <strong><img src="icon.png" width="34" height="34" alt=""><span class="brand">Easy Finance</span><span class="where" aria-hidden="true"></span></strong>
   <nav></nav>
   <div id="quick"></div>
   <button data-go="settings" id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.6 2.5 2 .9 2.3-1.2 2.8 3-1.3 2.2.8 2.1L23 12v2l-2.3.7-.9 2 1 2.1-2.9 2.5-2.1-1.3-2 .6L13 23h-3l-.7-2.5-2-.9-2.2 1-2.6-2.8 1.3-2.1-.7-2L1 13v-3l2.4-.7.9-2-1-2.1 2.9-2.1 2 1.5 1.2-.4Z"/></svg></button>
 </header>
 <div id="demo-bar" hidden>Demo · dati di esempio <button data-go="leave">Esci dalla demo</button></div>
 <main></main><dialog></dialog>
+<div id="toast" role="status" hidden><span></span><button data-go="undo">Annulla</button></div>
 <input type="file" id="restore" accept=".json,application/json" hidden>
 <script type="module" src="app.js"></script>
 </html>

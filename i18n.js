@@ -25,6 +25,8 @@ const en={
   'Personalizza grafici':'Customize charts','Aggiungi grafici':'Add charts','Scegli una scheda da aggiungere a questa vista.':'Select a card to add to this view.','Hai già aggiunto tutte le schede disponibili.':'All available cards have been added.','Normale':'Standard','Grande':'Large','Compatta':'Compact','Trascina la scheda':'Drag card','Sposta su':'Move up','Sposta giù':'Move down','Cambia dimensione':'Resize','Rimuovi':'Remove',
   'Varie':'Miscellaneous','Stipendio':'Salary','Rinnovo':'Renewal','Media':'Average','Archivio Easy Finance non valido':'Invalid Easy Finance archive','Archivio aggiornato altrove. Ricarica Easy Finance.':'Archive changed elsewhere. Reload Easy Finance.',
   'File non valido. Scegli un archivio JSON di Easy Finance.':'Invalid file. Choose an Easy Finance JSON archive.','Demo non disponibile. Riapri l’app online.':'Demo unavailable. Reopen the app online.',
+  'Ieri':'Yesterday','Altri dettagli':'More details','Usate di recente':'Recently used','Altro…':'Other…','‹ Torna al modulo':'‹ Back to the form','Mese':'Month','Anno':'Year','Rimuovi filtro':'Remove filter',
+  'Spesa salvata':'Expense saved','Entrata salvata':'Income saved','Abbonamento salvato':'Subscription saved','Investimento salvato':'Investment saved','Categoria salvata':'Category saved','Fonte salvata':'Source saved',
   '1 spese':'1 expense','1 movimenti':'1 transaction'
 };
 export let english,locale,months;
