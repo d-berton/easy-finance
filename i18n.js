@@ -2,7 +2,7 @@ const en={
   'Oggi':'Today','Movimenti':'Transactions','Analisi':'Analytics','Altro':'More','Impostazioni':'Settings',
   'Spese':'Expenses','Entrate':'Income','Abbonamenti':'Subscriptions','Investimenti':'Investments','Categorie':'Categories','Fonti di entrata':'Income sources',
   'Spesa':'Expense','Entrata':'Income','Abbonamento':'Subscription','Investimento':'Investment','Categoria':'Category','Fonte':'Source',
-  'Aspetto':'Appearance','Colore':'Color','Sistema':'System','Chiaro':'Light','Scuro':'Dark','Viola':'Purple','Blu':'Blue','Acqua':'Aqua','Rosa':'Pink','Corallo':'Coral','Ambra':'Amber',
+  'Aspetto':'Appearance','Minimale':'Minimal','Colore':'Color','Sistema':'System','Chiaro':'Light','Scuro':'Dark','Viola':'Purple','Blu':'Blue','Acqua':'Aqua','Rosa':'Pink','Corallo':'Coral','Ambra':'Amber',
   'Benvenuto in Easy Finance':'Welcome to Easy Finance','Il tuo mese,':'Your month,','in sintesi.':'at a glance.',
   'Segui le spese e scopri quanto riesci a risparmiare. I dati restano su questo dispositivo.':'Track your spending and see how much you save. Your data stays on this device.',
   'Importa archivio Easy Finance':'Import Easy Finance archive','Inizia da zero':'Start from scratch','Prova con dati di esempio':'Try sample data','Scarica JSON di test':'Download sample JSON',

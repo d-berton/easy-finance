@@ -18,17 +18,22 @@ const choices={method:methods,frequency:['Mensile','Settimanale','Trimestrale','
 const names={amount:'Importo (€)',name:'Nome',ref:'Categoria',date:'Data',method:'Metodo di pagamento',recurring:'Ricorrente',notes:'Note',kind:'Tipo',frequency:'Frequenza di rinnovo',status:'Stato',isin:'ISIN',value:'Valore attuale (€)',link:'Link al fondo',year:'Anno attivo',budget:'Budget settimanale (€)'};
 const colors=['var(--accent)','#f59973','#53c9bc','#e681c4','#859aff','#deb94f','#95a6b9'];
 const themes=['Sistema','Chiaro','Scuro'];
+const designs={glass:'Liquid Glass',minimal:'Minimale'};
+const browserColors={glass:['#eef0f8','#0a0914'],minimal:['#fafafa','#0e0e10']};
 const accents={Viola:261,Blu:220,Acqua:177,Rosa:329,Corallo:12,Ambra:36};
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
 let theme=localStorage.getItem('cashly.theme')||'Sistema';
 let accent=localStorage.getItem('cashly.accent')||'Viola';
+let design=localStorage.getItem('easy-finance.design')||'glass';
+if(!Object.hasOwn(designs,design))design='glass';
 if(!themes.includes(theme))theme='Sistema';
 if(!Object.hasOwn(accents,accent))accent='Viola';
 function applyLook(){
   const dark=theme==='Scuro'||(theme==='Sistema'&&systemDark.matches);
   document.documentElement.dataset.mode=dark?'dark':'light';
+  document.documentElement.dataset.design=design;
   document.documentElement.style.setProperty('--h',accents[accent]);
-  $('meta[name="theme-color"]').content=dark?'#0c0a1b':'#f5f4fb';
+  $('meta[name="theme-color"]').content=browserColors[design][+dark];
 }
 systemDark.addEventListener('change',()=>{applyLook();quickSettings()});
 applyLook();
@@ -42,16 +47,21 @@ function quickSettings(){
     Scuro:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
   };
   const color=`${t('Colore')}: ${t(accent)}`;
+  const designIcons={
+    glass:'<path d="M12 3s7 7.2 7 11.5a7 7 0 0 1-14 0C5 10.2 12 3 12 3Z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3 3.5"/>',
+    minimal:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16"/>',
+  };
   $('#quick').innerHTML=`<div role="group" aria-label="${english?'Language':'Lingua'}">
     <button data-go="language:it" aria-label="Italiano" aria-pressed="${!english}">IT</button>
     <button data-go="language:en" aria-label="English" aria-pressed="${english}">EN</button></div>
     <div role="group" aria-label="${english?'Theme':'Tema'}">${Object.entries(icons).map(([name,icon])=>`<button data-go="theme:${name}" title="${t(name)}" aria-label="${t(name)}" aria-pressed="${name===activeTheme}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></button>`).join('')}</div>
+    <div role="group" aria-label="Design">${Object.entries(designIcons).map(([name,icon])=>`<button data-go="design:${name}" title="${t(designs[name])}" aria-label="${t(designs[name])}" aria-pressed="${design===name}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></button>`).join('')}</div>
     <button data-go="palette" title="${color}" aria-label="${color}" aria-haspopup="dialog"><i></i></button>`;
   $('#settings').title=t('Impostazioni');
   $('#settings').setAttribute('aria-label',t('Impostazioni'));
 }
 function appearance(){
-  return card('Aspetto',`<p>${english?'Language':'Lingua'}</p><div class="modes"><button data-go="language:it" aria-pressed="${!english}">Italiano</button><button data-go="language:en" aria-pressed="${english}">English</button></div><p>${english?'Theme':'Tema'}</p><div class="modes">${themes.map(t=>`<button data-go="theme:${t}" aria-pressed="${theme===t}">${t}</button>`).join('')}</div>
+  return card('Aspetto',`<p>${english?'Language':'Lingua'}</p><div class="modes"><button data-go="language:it" aria-pressed="${!english}">Italiano</button><button data-go="language:en" aria-pressed="${english}">English</button></div><p>Design</p><div class="modes">${Object.entries(designs).map(([id,name])=>`<button data-go="design:${id}" aria-pressed="${design===id}">${name}</button>`).join('')}</div><p>${english?'Theme':'Tema'}</p><div class="modes">${themes.map(t=>`<button data-go="theme:${t}" aria-pressed="${theme===t}">${t}</button>`).join('')}</div>
     <p>Colore · ${accent}</p>${swatches()}`);
 }
 const label=m=>months[Number(m.slice(5))-1]+' '+m.slice(0,4);
@@ -73,7 +83,9 @@ const metric=(a,b)=>`<div><small>${a}</small><strong>${b}</strong></div>`;
 const grid=(...items)=>`<div class="grid">${items.join('')}</div>`;
 const bar=(a,b,color='var(--accent)')=>`<div class="track"><i style="width:${Math.min(100,Math.max(0,100*a/(b||1)))}%;background:${color}"></i></div>`;
 const noData='<p>Nessun dato per questo periodo.</p>';
-const byName=(a,b)=>String(a.name).localeCompare(String(b.name),english?'en':'it',{sensitivity:'base',numeric:true});
+// Names often start with an emoji, which must not drive the alphabetical order.
+const sortName=r=>String(r.name).replace(/^[^\p{L}\p{N}]+/u,'');
+const byName=(a,b)=>sortName(a).localeCompare(sortName(b),english?'en':'it',{sensitivity:'base',numeric:true});
 const sorted=list=>[...list].sort(byName);
 const options=(items,v)=>items.map(x=>{
   const [id,name]=typeof x==='string'?[x,x]:[x.id,x.name];
@@ -431,7 +443,8 @@ function createOption(k,f){
       const id=crypto.randomUUID();
       const entry=f==='method'?name:{id,name,...(data.has('kind')?{kind:data.get('kind')}:{})};
       if(!save({...db,[collection]:[...(db[collection]||[]),entry]}))return;
-      select.add(new Option(name,f==='method'?name:id,true,true));
+      const after=f!=='method'&&[...select.options].find(o=>o.value&&byName({name},{name:o.text})<0);
+      select.add(new Option(name,f==='method'?name:id,true,true),after||null);
     }
     select.dispatchEvent(new Event('change'));box.close();
   };
@@ -483,6 +496,10 @@ function navigate(target){
   if(action==='filters'){filtersOpen=!filtersOpen;render();return}
   if(action==='demo')return fetch('./demo.json').then(r=>r.json()).then(enterDemo).catch(()=>alert(t('Demo non disponibile. Riapri l’app online.')));
   if(action==='leave'){location.reload();return}
+  if(action==='design'){
+    design=k;localStorage.setItem('easy-finance.design',k);
+    applyLook();render();return;
+  }
   if(action==='theme'||action==='accent'){
     if(action==='theme')theme=k;else accent=k;
     localStorage.setItem('cashly.'+action,k);

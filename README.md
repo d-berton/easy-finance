@@ -17,7 +17,7 @@ Easy Finance ti aiuta a seguire entrate, spese e risparmi dal telefono o dal com
 - Registra spese ed entrate con **+**. Aggiungi categorie, fonti di entrata e metodi di pagamento direttamente nel modulo.
 - Controlla il budget settimanale. Il ciclo mensile parte il 10, anticipato al venerdì se cade di sabato e posticipato al lunedì se cade di domenica.
 - Confronta mesi e anni, segui le spese cumulative e personalizza i grafici spostando, ridimensionando o nascondendo le schede.
-- Gestisci abbonamenti e investimenti da **Altro**. Scegli italiano o inglese, tema e colore dalla barra superiore. Gli importi sono in euro.
+- Gestisci abbonamenti e investimenti da **Altro**. Scegli italiano o inglese, design (Liquid Glass o Minimale), tema chiaro o scuro e colore dalla barra superiore. Gli importi sono in euro.
 
 ### Installazione su iPhone
 
@@ -58,7 +58,7 @@ Easy Finance helps you track income, expenses and savings on your phone or compu
 - Use **+** to record expenses and income. Create categories, income sources and payment methods directly in the form.
 - Track your weekly budget. Each monthly cycle starts on the 10th, moving to Friday if it falls on Saturday or Monday if it falls on Sunday.
 - Compare months and years, track cumulative spending, and rearrange, resize or hide charts.
-- Manage subscriptions and investments under **More**. Choose Italian or English, a theme and an accent color from the top bar. Amounts are in euros.
+- Manage subscriptions and investments under **More**. Choose Italian or English, a design (Liquid Glass or Minimal), a light or dark theme and an accent color from the top bar. Amounts are in euros.
 
 ### Install on iPhone
 
